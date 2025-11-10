@@ -1,205 +1,155 @@
-@import url('https://fonts.googleapis.com/css2?family=Roboto+Mono:ital,wght@0,300;0,400;0,500;1,300&family=Playfair+Display:wght@400;700&display=swap');
-
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-html {
-  font-size: 62.5%;
-}
-
 body {
-  font-family: 'Roboto Mono', sans-serif;
-  color: #252525;
-  font-weight: 400;
-  background-color: #f7f2e9;
-  border-bottom: 1.6rem solid #edc84b;
-  min-height: 100vh;
-  padding: 3.2rem;
-  padding-bottom: 6rem;
+  font-family: 'Georgia', serif;
+  /* Soft diagonal stripe pattern */
+  background-color: #fffaf5;
+  background-image: repeating-linear-gradient(
+  45deg,
+  rgba(255, 228, 225, 0.25),
+  rgba(255, 228, 225, 0.25) 10px,
+  transparent 10px,
+  transparent 20px
+), linear-gradient(to bottom, #fffaf5, #ffe4e1);
 }
+
+
 
 .container {
-  max-width: 80rem;
+  max-width: 900px;
   margin: 0 auto;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4.8rem;
+  padding: 2rem;
 }
 
-/* *************** Header *************** */
 .header {
-  align-self: stretch;
-}
-
-.header h1 {
-  color: #edc84b;
-  text-transform: uppercase;
   text-align: center;
-  font-size: 5.2rem;
-  font-weight: 300;
-  letter-spacing: 3px;
-  position: relative;
-  width: 100%;
-  display: block;
+  border-bottom: 2px solid #f3cfe3;
+  padding-bottom: 1rem;
 }
 
-.header h1::before,
-.header h1::after {
-  display: block;
-  content: '';
-  height: 3px;
-  width: 12rem;
-  background-color: #edc84b;
-  position: absolute;
-  top: calc(50% - 1px);
+.restaurant-name {
+  color: #f7b2d9; /* pastel pink */
+  font-size: 3rem;
+  margin: 0;
+  letter-spacing: 2px;
+  text-transform: uppercase;
 }
 
-.header h1::before { left: 0; }
-.header h1::after { right: 0; }
+.tagline {
+  color: #bfa2d0; /* soft lavender */
+  font-style: italic;
+  margin-top: 0.5rem;
+}
 
-/* *************** Menu *************** */
 .menu {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4rem;
+  text-align: center;
+  margin-top: 3rem;
 }
 
 .menu h2 {
-  font-family: 'Playfair Display', serif; /* elegant serif */
-  font-weight: 700;
-  font-size: 3rem;
-  text-align: center;
-  color: #2c2c2c;
-  margin-bottom: 3rem;
-  letter-spacing: 2px;
-}
-
-/* Pizza grid layout */
-.pizzas {
-  list-style: none;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 4rem;
-}
-
-/* Individual pizza card */
-.pizza {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1.5rem;
-  max-width: 18rem;
-  text-align: center;
-  transition: transform 0.3s ease;
-}
-
-.pizza:hover {
-  transform: translateY(-5px); /* subtle lift on hover */
-}
-
-/* Pizza images */
-.pizza img {
-  width: 100%;
-  height: 18rem;
-  object-fit: cover;
-  border-radius: 12px;
-  box-shadow: 0 6px 12px rgba(0,0,0,0.15);
-  transition: transform 0.4s ease, box-shadow 0.4s ease, filter 0.4s ease;
-}
-
-.pizza img:hover {
-  transform: scale(1.05) rotate(-1deg);   /* slight rotation + scale */
-  box-shadow: 0 12px 24px rgba(0,0,0,0.25);
-  filter: brightness(1.05);               /* subtle brightness boost */
-  cursor: pointer;
-}
-
-.pizza img:active {
-  transform: scale(0.98) rotate(0deg);    /* small "press" effect */
-  box-shadow: 0 6px 12px rgba(0,0,0,0.2);
-}
-
-/* Pizza info text */
-.pizza h3 {
-  font-family: 'Playfair Display', serif;
+  color: #333;
   font-size: 2rem;
-  font-weight: 600;
-  margin-bottom: 0.8rem;
-  color: #2c2c2c;
-  position: relative; 
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid #ddd;
+  display: inline-block;
   padding-bottom: 0.5rem;
 }
 
-.pizza h3::after {
-  content: '';
-  display: block;
-  width: 4rem;               /* length of line */
-  height: 2px;               /* thickness of line */
-  background-color: #edc84b; /* gold line */
-  margin-top: 0.5rem;        /* spacing under name */
-  border-radius: 1px;
+.pizza-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  margin-top: 2rem;
 }
 
-.pizza p {
-  font-family: 'Roboto Mono', monospace;
+.pizza {
+  background: rgba(255, 255, 255, 0.85); /* slightly translucent to show pattern */
+  border: 1px solid #eee;
+  border-radius: 16px;
+  box-shadow: 0 6px 12px rgba(0,0,0,0.08);
+  padding: 1rem;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.pizza:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 20px rgba(0,0,0,0.15);
+}
+
+.pizza img {
+  width: 100%;
+  border-radius: 12px;
+  margin-bottom: 1rem;
+}
+
+.pizza-name {
+  color: #b19cd9; /* pastel purple */
   font-size: 1.4rem;
-  font-weight: 300;
-  font-style: italic;
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.3rem;
+  font-weight: bold;
+}
+
+.ingredients {
   color: #555;
+  font-style: italic;
+  margin-bottom: 0.3rem;
 }
 
-.pizza span {
-  font-family: 'Playfair Display', serif;
-  font-size: 1.6rem;
-  font-weight: 700;
-  color: #edc84b; /* gold accent for price */
+.price {
+  font-weight: bold;
+  color: #333;
 }
 
-/* Sold out styling */
-.pizza.sold-out {
-  color: #888;
-}
-
-.pizza.sold-out img {
-  filter: grayscale();
-  opacity: 0.8;
-}
-
-/* *************** Footer *************** */
 .footer {
   text-align: center;
-  margin-top: 20px;
-  font-weight: bold;
-  padding: 10px;
-  font-family: 'Roboto Mono', monospace;
-  font-size: 1.6rem;
+  margin-top: 3rem;
+  padding-top: 1rem;
+  border-top: 2px solid #f3cfe3;
+  font-size: 1.1rem;
 }
 
-/* *************** Buttons *************** */
+.order {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.8rem;
+}
+
 .btn {
-  color: inherit;
-  font-family: inherit;
+  background-color: #c8a2c8;
   border: none;
-  font-size: 1.4rem;
-  font-weight: 500;
-  background-color:#988c9b;
-  padding: 1.4rem 3.2rem;
+  padding: 0.7rem 1.5rem;
+  border-radius: 30px;
+  color: white;
+  font-size: 1rem;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: background 0.3s ease;
 }
 
 .btn:hover {
-  background-color: #988c9b;
+  background-color: #a86ec9;
 }
 
+/* Favourite button */
+.favourite-btn {
+  background: none;
+  border: 1px solid #c8a2c8;
+  padding: 0.4rem 0.8rem;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: all 0.2s ease;
+  color: #c8a2c8;
+  margin-top: 0.5rem;
+}
 
+.favourite-btn:hover {
+  background-color: #c8a2c8;
+  color: white;
+}
 
+.favourite-btn.favourited {
+  background-color: #b19cd9; /* pastel purple */
+  color: white;
+  border: 1px solid #b19cd9;
+}
 
 
