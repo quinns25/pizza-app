@@ -150,6 +150,62 @@ body {
   background-color: #b19cd9; /* pastel purple */
   color: white;
   border: 1px solid #b19cd9;
+
+  /* Order Summary Styling */
+.order-summary {
+  text-align: center;
+  margin-top: 3rem;
+  background-color: rgba(255, 240, 245, 0.6); /* soft pink tint */
+  border-radius: 16px;
+  padding: 2rem;
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.08);
+}
+
+.order-summary h2 {
+  color: #f7b2d9; /* pastel pink to match restaurant name */
+  font-size: 2rem;
+  margin-bottom: 1.5rem;
+  border-bottom: 2px solid #f3cfe3; /* soft pink underline */
+  display: inline-block;
+  padding-bottom: 0.5rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.order-items {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  margin-top: 1rem;
+}
+
+.order-item {
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid #eee;
+  border-radius: 12px;
+  padding: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.order-item img {
+  width: 70px;
+  border-radius: 10px;
+}
+
+.order-info h3 {
+  color: #b19cd9; /* pastel purple for pizza name */
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.order-info p {
+  margin: 0.3rem 0 0;
+  color: #333;
+  font-weight: bold;
+}
+
 }
 
 

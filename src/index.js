@@ -45,10 +45,23 @@ function App() {
   const currentHour = new Date().getHours();
   const isOpen = currentHour >= 10 && currentHour < 22;
 
+  // State to track all pizzas ordered
+  const [orders, setOrders] = useState([]);
+
+  // Function to handle ordering a pizza
+  const handleOrder = (pizza) => {
+    if (isOpen) {
+      setOrders([...orders, pizza]);
+    } else {
+      alert("❌ Sorry, the shop is closed!");
+    }
+  };
+
   return (
     <div className="container">
       <Header isOpen={isOpen} />
-      <Menu />
+      <Menu isOpen={isOpen} handleOrder={handleOrder} />
+      <OrderSummary orders={orders} />
       <Footer isOpen={isOpen} />
     </div>
   );
@@ -63,7 +76,7 @@ function Header({ isOpen }) {
   );
 }
 
-function Menu() {
+function Menu({ isOpen, handleOrder }) {
   return (
     <main className="menu">
       <h2>Our Menu</h2>
@@ -71,10 +84,9 @@ function Menu() {
         {pizzaData.map((pizza, index) => (
           <Pizza
             key={index}
-            name={pizza.name}
-            ingredients={pizza.ingredients}
-            price={pizza.price}
-            image={pizza.image}
+            pizza={pizza}
+            isOpen={isOpen}
+            handleOrder={handleOrder}
           />
         ))}
       </div>
@@ -82,46 +94,67 @@ function Menu() {
   );
 }
 
-function Pizza({ name, ingredients, price, image }) {
+function Pizza({ pizza, isOpen, handleOrder }) {
   const [isFavourite, setIsFavourite] = useState(false);
 
   return (
     <div className="pizza">
-      <img src={image} alt={name} />
-      <h2 className="pizza-name">{name}</h2>
-      <p className="ingredients">{ingredients}</p>
-      <p className="price">${price}</p>
+      <img src={pizza.image} alt={pizza.name} />
+      <h2 className="pizza-name">{pizza.name}</h2>
+      <p className="ingredients">{pizza.ingredients}</p>
+      <p className="price">${pizza.price}</p>
+
       <button
         className={`favourite-btn ${isFavourite ? "favourited" : ""}`}
         onClick={() => setIsFavourite(!isFavourite)}
       >
         {isFavourite ? "❤️" : "🤍"} Favourite
       </button>
-    </div>
-  );
-}
 
-function Order({ isOpen }) {
-  return (
-    <div className="order">
-      <p>{isOpen ? "We’re currently open" : "Sorry, we’re closed"}</p>
-      <button className="btn" disabled={!isOpen}>
+      <button
+        className="btn order-btn"
+        onClick={() => handleOrder(pizza)}
+        disabled={!isOpen}
+      >
         Order Now
       </button>
     </div>
   );
 }
 
+function OrderSummary({ orders }) {
+  if (orders.length === 0) return null;
+
+  return (
+    <section className="order-summary">
+      <h2>Your Order</h2>
+      <div className="order-items">
+        {orders.map((pizza, index) => (
+          <div className="order-item" key={index}>
+            <img src={pizza.image} alt={pizza.name} />
+            <div className="order-info">
+              <h3>{pizza.name}</h3>
+              <p>${pizza.price}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 function Footer({ isOpen }) {
   return (
     <footer className="footer">
-      <Order isOpen={isOpen} />
+      <p>{isOpen ? "We’re currently open 🍕" : "Sorry, we’re closed ❌"}</p>
     </footer>
   );
 }
 
 const root = ReactDOM.createRoot(document.getElementById("root"));
 root.render(<App />);
+
+
 
 
 
